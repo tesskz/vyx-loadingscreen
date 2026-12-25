@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>VYX</title>
+<style>
+  /* VYX — loading screen v4 (12 nov.). La nouvelle identité : noir et blanc, le monogramme V (assets/logo_v.png),
+     Michroma pour les capitales, Chakra Petch pour le texte. Un fond par connexion, tiré parmi cinq lieux de
+     Hunter x Hunter passés en noir et blanc (assets/fonds/), jamais deux fois le même d'affilée ; son nom en légende.
+     Rien d'animé sauf la jauge. Ancienne page : index_v3.html. Aperçu : index.html?demo */
+  @font-face { font-family: "Michroma"; src: url("assets/fonts/Michroma-Regular.ttf"); }
+  @font-face { font-family: "Chakra Petch"; font-weight: 400; src: url("assets/fonts/ChakraPetch-Regular.ttf"); }
+  @font-face { font-family: "Chakra Petch"; font-weight: 500; src: url("assets/fonts/ChakraPetch-Medium.ttf"); }
+  @font-face { font-family: "Chakra Petch"; font-weight: 600; src: url("assets/fonts/ChakraPetch-SemiBold.ttf"); }
+
+  :root { --blanc: #f1f2f4; --fin: rgba(241, 242, 244, 0.14); --dim: rgba(241, 242, 244, 0.5); --noir: #07080a; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--noir); }
+  body { color: var(--blanc); font-family: "Chakra Petch", sans-serif; font-weight: 400; }
+
+  #fond { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08) brightness(1.35); }
+  #voile { position: fixed; inset: 0; background: rgba(5, 6, 8, 0.42); }
+  #grain { position: fixed; inset: 0; opacity: 0.08; pointer-events: none;
+           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* le cadre : un filet et quatre coins */
+  #cadre { position: fixed; inset: 3.6vh; border: 1px solid rgba(255, 255, 255, 0.06); }
+  .coin { position: absolute; width: 2.6vh; height: 2.6vh; border: 0 solid rgba(255, 255, 255, 0.6); }
+  .coin.hg { left: -1px; top: -1px; border-left-width: 1px; border-top-width: 1px; }
+  .coin.hd { right: -1px; top: -1px; border-right-width: 1px; border-top-width: 1px; }
+  .coin.bg { left: -1px; bottom: -1px; border-left-width: 1px; border-bottom-width: 1px; }
+  .coin.bd { right: -1px; bottom: -1px; border-right-width: 1px; border-bottom-width: 1px; }
+
+  .caps { font-family: "Michroma", sans-serif; font-size: 1.12vh; letter-spacing: 0.38em; text-transform: uppercase; }
+
+  /* en haut */
+  #hg { position: fixed; left: 7.4vh; top: 6.8vh; color: var(--dim); }
+  #astuce { position: fixed; right: 7.4vh; top: 6.4vh; width: 44vh; text-align: right; }
+  #astuce .caps { color: var(--dim); }
+  #astuce-txt { display: block; margin-top: 1.2vh; font-size: 1.75vh; line-height: 1.45; color: rgba(241, 242, 244, 0.82); }
+
+  /* le logo */
+  #marque { position: fixed; left: 9vh; top: 50%; transform: translateY(-58%); }
+  #logo { height: 24vh; display: block; }
+  #logo-txt { display: none; font-family: "Michroma", sans-serif; font-size: 10vh; letter-spacing: 0.1em; }
+  #devise { margin-top: 4.2vh; display: flex; align-items: center; gap: 1.6vh; color: rgba(241, 242, 244, 0.7); }
+  #devise i { display: block; width: 4.4vh; height: 1px; background: var(--blanc); }
+
+  /* en bas : la jauge sur toute la largeur du cadre */
+  #charge { position: fixed; left: 9vh; right: 9vh; bottom: 8.6vh; }
+  #haut { display: flex; justify-content: space-between; align-items: baseline; }
+  #phase { color: var(--blanc); }
+  #pct { font-family: "Chakra Petch", sans-serif; font-weight: 600; font-size: 2.6vh; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+  #jauge { position: relative; margin-top: 1.4vh; height: 1px; background: var(--fin); }
+  #plein { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--blanc); }
+  #plein::after { content: ""; position: absolute; right: -1px; top: -0.7vh; width: 1px; height: calc(1.4vh + 3px); background: var(--blanc); }
+  #bas { display: flex; justify-content: space-between; margin-top: 1.4vh; font-size: 1.5vh; color: rgba(241, 242, 244, 0.45); }
+  #detail { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70%; }
+  #lieu { letter-spacing: 0.3em; }
+</style>
+</head>
+<body>
+  <img id="fond" alt="">
+  <div id="voile"></div>
+  <div id="grain"></div>
+  <div id="cadre"><i class="coin hg"></i><i class="coin hd"></i><i class="coin bg"></i><i class="coin bd"></i></div>
+
+  <div id="hg" class="caps"><span id="carte">Vyx</span></div>
+
+  <div id="astuce"><span class="caps">Astuce</span><span id="astuce-txt"></span></div>
+
+  <div id="marque">
+    <img id="logo" src="assets/logo_v.png" alt="VYX"
+         onerror="this.style.display='none';document.getElementById('logo-txt').style.display='block'">
+    <div id="logo-txt">VYX</div>
+    <div id="devise" class="caps"><i></i><span style="text-transform:none;letter-spacing:.12em">discord.gg/Ha3yhujkFV</span></div>
+  </div>
+
+  <div id="charge">
+    <div id="haut"><span id="phase" class="caps">Connexion</span><span id="pct">0 %</span></div>
+    <div id="jauge"><div id="plein"></div></div>
+    <div id="bas"><span id="detail">en attente du serveur…</span><span id="lieu" class="caps"></span></div>
+  </div>
+
+  <!-- Son en boucle. -->
+  <audio id="snd" loop autoplay preload="auto">
+    <source src="assets/son.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+  (function () {
+    function $(id) { return document.getElementById(id); }
+    function tirage(cle, n) {   // un indice au hasard, jamais deux fois le même d'affilée (par joueur)
+      var i = Math.floor(Math.random() * n);
+      try {
+        var prec = localStorage.getItem(cle);
+        if (prec !== null && i === +prec) i = (i + 1) % n;
+        localStorage.setItem(cle, i);
+      } catch (e) {}
+      return i;
+    }
+
+    // ------------------------------------------------------------------ le fond : un lieu par connexion
+    var FONDS = [
+      ['yorknew_nuit', 'Yorknew · la nuit'],
+      ['yorknew_tours', 'Yorknew · les tours'],
+      ['arene_celeste', 'L’Arène Céleste'],
+      ['montagnes_lune', 'Les montagnes'],
+      ['ile_baleine', 'L’île de la Baleine']
+    ];
+    var f = FONDS[tirage('vyx_ls_fond', FONDS.length)];
+    $('fond').src = 'assets/fonds/' + f[0] + '.jpg';
+    $('lieu').textContent = f[1];
+
+    // ------------------------------------------------------------------ une astuce par connexion
+    var ASTUCES = [
+      'F4 ouvre le hub : Hatsu, cosmétique, catégorie de Nen.',
+      'Échap, puis Boutique : les packs de Vyx Points.',
+      'Les tirages Légendaire, Exclusif et Divin sont annoncés à tout le serveur.',
+      'Les Hatsu Exclusifs tournent : ceux qu’on peut tirer changent au fil des rotations.',
+      'Le menu C regroupe ton personnage, ton escouade et les actions rapides.'
+    ];
+    $('astuce-txt').textContent = ASTUCES[tirage('vyx_ls_astuce', ASTUCES.length)];
+
+    // ------------------------------------------------------------------ le son (3 %, ré-essais)
+    var VOL = 0.03;
+    var a = $('snd');
+    if (a) a.volume = VOL;
+    function go() {
+      if (!a) return;
+      a.volume = VOL;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    go();
+    if (a) { a.addEventListener('canplay', go); a.addEventListener('loadeddata', go); }
+    document.addEventListener('DOMContentLoaded', go);
+    window.addEventListener('load', go);
+    var tries = 0;
+    var iv = setInterval(function () {
+      go();
+      if (++tries > 25 || (a && !a.paused && a.currentTime > 0)) clearInterval(iv);
+    }, 400);
+    ['click', 'keydown', 'mousemove', 'touchstart'].forEach(function (e) { document.addEventListener(e, go); });
+
+    // ------------------------------------------------------------------ l'avancement
+    // GMod ne donne un compte de fichiers que pour le téléchargement direct ; le reste (Workshop, montage,
+    // Lua) n'arrive que par des messages d'état. Chaque étape pose un plancher et un plafond : la jauge
+    // avance d'elle-même vers le plafond (jamais figée), sans le dépasser avant l'étape suivante.
+    var elPct = $('pct'), elPhase = $('phase'), elDetail = $('detail'), elPlein = $('plein');
+    var S = { floor: 0.02, cap: 0.08, total: 0, needed: 0, creep: 0.02, shown: 0 };
+    function etape(floor, cap) {
+      if (floor > S.floor) S.floor = floor;
+      if (cap > S.cap) S.cap = cap;
+    }
+    function texte(el, t) { if (el.textContent !== t) el.textContent = t; }
+
+    var ETATS = [
+      [/retriev|parsing|server info/i, 'Connexion', 0.04, 0.12],
+      [/workshop|downloading|t[ée]l[ée]charg/i, 'Téléchargement', 0.12, 0.6],
+      [/mount|montage/i, 'Montage des addons', 0.62, 0.7],
+      [/sending client info/i, 'Envoi des infos', 0.72, 0.8],
+      [/client info sent/i, 'Infos envoyées', 0.8, 0.86],
+      [/lua files|received all/i, 'Fichiers Lua reçus', 0.86, 0.92],
+      [/starting lua|lua started/i, 'Démarrage du Lua', 0.92, 0.98]
+    ];
+
+    window.GameDetails = function (servername, serverurl, mapname, maxplayers) {
+      var bits = ['Vyx'];
+      if (mapname) bits.push(mapname);
+      if (maxplayers) bits.push(maxplayers + ' places');
+      texte($('carte'), bits.join('  ·  '));
+      etape(0.04, 0.12);
+    };
+    window.SetFilesTotal = function (n) { S.total = Math.max(0, +n || 0); };
+    window.SetFilesNeeded = function (n) { S.needed = Math.max(0, +n || 0); };
+    window.DownloadingFile = function (fi) {
+      texte(elPhase, 'Téléchargement');
+      texte(elDetail, String(fi || '').replace(/^.*[\\\/]/, '') + (S.total ? '   ' + (S.total - S.needed) + ' / ' + S.total : ''));
+      etape(0.12, 0.6);
+    };
+    window.SetStatusChanged = function (s) {
+      s = String(s || '');
+      for (var i = 0; i < ETATS.length; i++) {
+        var e = ETATS[i];
+        if (e[0].test(s)) {
+          texte(elPhase, e[1]);
+          etape(e[2], e[3]);
+          var m = s.match(/(\d+)\s*\/\s*(\d+)/);
+          if (e[1] === 'Téléchargement' && m && +m[2] > 0) {
+            var fr = Math.min(1, +m[1] / +m[2]);
+            etape(0.12 + 0.48 * fr, Math.min(0.6, 0.12 + 0.48 * (fr + 1 / +m[2])));
+          }
+          break;
+        }
+      }
+      texte(elDetail, s);
+    };
+
+    // ------------------------------------------------------------------ boucle
+    var last = Date.now();
+    var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+    function tick() {
+      var now = Date.now(), dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      var files = 0;
+      if (S.total > 0) files = 0.12 + 0.48 * Math.min(1, (S.total - S.needed) / S.total);
+      var target = Math.max(S.floor, files);
+      S.creep = Math.max(S.creep, target);
+      S.creep += (S.cap - S.creep) * Math.min(1, dt * 0.18);
+      var goal = Math.min(1, Math.max(target, S.creep));
+      S.shown += (goal - S.shown) * Math.min(1, dt * 5);
+      if (goal - S.shown < 0.0005) S.shown = goal;
+      var p = S.shown * 100;
+      elPlein.style.width = p.toFixed(2) + '%';
+      texte(elPct, Math.floor(p) + ' %');
+      raf(tick);
+    }
+    tick();
+
+    // ------------------------------------------------------------------ démo hors jeu : index.html?demo
+    if (/[?&]demo/.test(location.search)) {
+      var t0 = Date.now(), total = 180;
+      GameDetails('VYX', '', 'rp_gx', 16);
+      SetStatusChanged('Retrieving server info...');
+      var demo = setInterval(function () {
+        var s = (Date.now() - t0) / 1000;
+        if (s > 1.5 && s < 9) {
+          SetFilesTotal(total);
+          var left = Math.max(0, Math.round(total * (1 - (s - 1.5) / 7.5)));
+          SetFilesNeeded(left);
+          DownloadingFile('materials/vyx/hud/hud_bar_v' + (left % 7 + 1) + '.png');
+        } else if (s >= 9 && s < 11) SetStatusChanged('Mounting Addons');
+        else if (s >= 11 && s < 12.5) SetStatusChanged('Sending client info...');
+        else if (s >= 12.5 && s < 14) SetStatusChanged('Received all Lua files');
+        else if (s >= 14 && s < 16) SetStatusChanged('Starting Lua...');
+        else if (s >= 22) { clearInterval(demo); }
+      }, 250);
+    }
+  })();
+  </script>
+</body>
+</html>

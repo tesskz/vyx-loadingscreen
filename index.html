@@ -4,87 +4,116 @@
 <meta charset="utf-8">
 <title>VYX</title>
 <style>
-  /* VYX — loading screen v4 (12 nov.). La nouvelle identité : noir et blanc, le monogramme V (assets/logo_v.png),
-     Michroma pour les capitales, Chakra Petch pour le texte. Un fond par connexion, tiré parmi cinq lieux de
-     Hunter x Hunter passés en noir et blanc (assets/fonds/), jamais deux fois le même d'affilée ; son nom en légende.
-     Rien d'animé sauf la jauge. Ancienne page : index_v3.html. Aperçu : index.html?demo */
-  @font-face { font-family: "Michroma"; src: url("assets/fonts/Michroma-Regular.ttf"); }
-  @font-face { font-family: "Chakra Petch"; font-weight: 400; src: url("assets/fonts/ChakraPetch-Regular.ttf"); }
-  @font-face { font-family: "Chakra Petch"; font-weight: 500; src: url("assets/fonts/ChakraPetch-Medium.ttf"); }
-  @font-face { font-family: "Chakra Petch"; font-weight: 600; src: url("assets/fonts/ChakraPetch-SemiBold.ttf"); }
+  /* VYX — loading screen v5 (25 déc.). Plus de fond photo : le monogramme EST la jauge (il se remplit de bas en
+     haut), le pourcentage en grand à gauche, les étapes dans
+     une capsule en verre en bas. Noir et blanc, Bebas Neue + Montserrat. Maquette : Figma, page « 30 — Loading
+     screen ». Deux musiques qui alternent (la première au hasard). Ancienne page : index_v4.html.
+     Aperçu : index.html?demo */
+  @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue-Regular.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 500; src: url("assets/fonts/Montserrat-Medium.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 600; src: url("assets/fonts/Montserrat-SemiBold.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url("assets/fonts/Montserrat-Bold.ttf"); }
 
-  :root { --blanc: #f1f2f4; --fin: rgba(241, 242, 244, 0.14); --dim: rgba(241, 242, 244, 0.5); --noir: #07080a; }
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--noir); }
-  body { color: var(--blanc); font-family: "Chakra Petch", sans-serif; font-weight: 400; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #050507; }
+  body { color: #fff; font-family: "Montserrat", sans-serif; font-weight: 500; }
 
-  #fond { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08) brightness(1.35); }
-  #voile { position: fixed; inset: 0; background: rgba(5, 6, 8, 0.42); }
-  #grain { position: fixed; inset: 0; opacity: 0.08; pointer-events: none;
+  /* le fond : une lumière derrière le monogramme, des anneaux, une trame de points, un grain, un vignettage */
+  .fond { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  #lueur { background:
+             radial-gradient(ellipse 52vh 52vh at 70.3% 48%, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0) 100%),
+             radial-gradient(ellipse 90vh 60vh at 8% 104%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 100%),
+             linear-gradient(115deg, #0b0b0e 0%, #050507 45%, #08080b 100%);
+           animation: souffle 9s ease-in-out infinite alternate; }
+  @keyframes souffle { from { opacity: 0.72; } to { opacity: 1; } }
+  #anneaux { background: repeating-radial-gradient(circle at 70.3% 48%, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0) calc(9vh - 1px), rgba(255, 255, 255, 0.075) calc(9vh - 1px), rgba(255, 255, 255, 0.075) 9vh);
+             -webkit-mask-image: radial-gradient(circle at 70.3% 48%, #000 22vh, rgba(0, 0, 0, 0.35) 62vh, transparent 100vh);
+             mask-image: radial-gradient(circle at 70.3% 48%, #000 22vh, rgba(0, 0, 0, 0.35) 62vh, transparent 100vh); }
+  #trame { background-image: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0.12vh, rgba(255, 255, 255, 0) 0.14vh); background-size: 3.2vh 3.2vh;
+           -webkit-mask-image: linear-gradient(100deg, #000 0%, rgba(0, 0, 0, 0.25) 38%, transparent 62%);
+           mask-image: linear-gradient(100deg, #000 0%, rgba(0, 0, 0, 0.25) 38%, transparent 62%); }
+  #grain { opacity: 0.07;
            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  #vignette { background: radial-gradient(ellipse 120% 120% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.6) 100%); }
 
-  /* le cadre : un filet et quatre coins */
-  #cadre { position: fixed; inset: 3.6vh; border: 1px solid rgba(255, 255, 255, 0.06); }
-  .coin { position: absolute; width: 2.6vh; height: 2.6vh; border: 0 solid rgba(255, 255, 255, 0.6); }
-  .coin.hg { left: -1px; top: -1px; border-left-width: 1px; border-top-width: 1px; }
-  .coin.hd { right: -1px; top: -1px; border-right-width: 1px; border-top-width: 1px; }
-  .coin.bg { left: -1px; bottom: -1px; border-left-width: 1px; border-bottom-width: 1px; }
-  .coin.bd { right: -1px; bottom: -1px; border-right-width: 1px; border-bottom-width: 1px; }
+  /* la scène : 1920 x 1080, mise à l'échelle de l'écran */
+  #scene { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px;
+           transform-origin: 50% 50%; }
+  #scene > * { position: absolute; }
 
-  .caps { font-family: "Michroma", sans-serif; font-size: 1.12vh; letter-spacing: 0.38em; text-transform: uppercase; }
+  .verre { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); box-sizing: border-box; }
+  .caps { text-transform: uppercase; font-weight: 600; }
+
+  /* le monogramme-jauge */
+  #mono { left: 900px; top: 70px; width: 900px; height: 900px; }
+  #mono .img { position: absolute; left: 0; width: 900px; height: 900px; background: url("assets/vyx_monogramme.png") 0 0 / 900px 900px no-repeat; }
+  #vide { top: 0; opacity: 0.1; }
+  #coupe { position: absolute; left: 0; bottom: 0; width: 900px; height: 0; overflow: hidden; }
+  #coupe .img { bottom: 0; }
 
   /* en haut */
-  #hg { position: fixed; left: 7.4vh; top: 6.8vh; color: var(--dim); }
-  #astuce { position: fixed; right: 7.4vh; top: 6.4vh; width: 44vh; text-align: right; }
-  #astuce .caps { color: var(--dim); }
-  #astuce-txt { display: block; margin-top: 1.2vh; font-size: 1.75vh; line-height: 1.45; color: rgba(241, 242, 244, 0.82); }
+  #logo { left: 108px; top: 44px; width: 72px; height: 72px; background: url("assets/vyx_monogramme.png") 0 0 / 72px 72px no-repeat; }
+  #nom { left: 184px; top: 58px; font: 40px/44px "Bebas Neue", sans-serif; letter-spacing: 0.06em; }
+  #serveur { left: 284px; top: 58px; height: 44px; border-radius: 22px; padding: 0 22px; line-height: 42px;
+             font-size: 12px; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
+  #discord { right: 120px; top: 58px; height: 44px; border-radius: 22px; padding: 0 24px; line-height: 42px;
+             font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.85); }
 
-  /* le logo */
-  #marque { position: fixed; left: 9vh; top: 50%; transform: translateY(-58%); }
-  #logo { height: 24vh; display: block; }
-  #logo-txt { display: none; font-family: "Michroma", sans-serif; font-size: 10vh; letter-spacing: 0.1em; }
-  #devise { margin-top: 4.2vh; display: flex; align-items: center; gap: 1.6vh; color: rgba(241, 242, 244, 0.7); }
-  #devise i { display: block; width: 4.4vh; height: 1px; background: var(--blanc); }
+  /* à gauche : le pourcentage */
+  #phase { left: 124px; top: 318px; font-size: 15px; letter-spacing: 0.32em; color: rgba(255, 255, 255, 0.9); }
+  #pct { left: 112px; top: 352px; font: 420px/380px "Bebas Neue", sans-serif; letter-spacing: -0.01em;
+         font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #pct i { font-style: normal; font-size: 110px; line-height: 110px; vertical-align: top; position: relative; top: 30px;
+           margin-left: 14px; color: rgba(255, 255, 255, 0.35); }
+  #detail { left: 124px; top: 770px; width: 700px; font-size: 16px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.5);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  /* en bas : la jauge sur toute la largeur du cadre */
-  #charge { position: fixed; left: 9vh; right: 9vh; bottom: 8.6vh; }
-  #haut { display: flex; justify-content: space-between; align-items: baseline; }
-  #phase { color: var(--blanc); }
-  #pct { font-family: "Chakra Petch", sans-serif; font-weight: 600; font-size: 2.6vh; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
-  #jauge { position: relative; margin-top: 1.4vh; height: 1px; background: var(--fin); }
-  #plein { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--blanc); }
-  #plein::after { content: ""; position: absolute; right: -1px; top: -0.7vh; width: 1px; height: calc(1.4vh + 3px); background: var(--blanc); }
-  #bas { display: flex; justify-content: space-between; margin-top: 1.4vh; font-size: 1.5vh; color: rgba(241, 242, 244, 0.45); }
-  #detail { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70%; }
-  #lieu { letter-spacing: 0.3em; }
+  /* l'astuce */
+  #astuce { left: 120px; top: 836px; width: 560px; height: 84px; border-radius: 26px; padding: 17px 28px 0; }
+  #astuce b { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.32em; color: rgba(255, 255, 255, 0.45); }
+  #astuce span { display: block; margin-top: 9px; font-size: 16px; color: rgba(255, 255, 255, 0.9); white-space: nowrap;
+                 overflow: hidden; text-overflow: ellipsis; }
+
+  /* en bas : les étapes */
+  #etapes { left: 120px; top: 952px; width: 1680px; height: 64px; border-radius: 32px; }
+  #curseur { position: absolute; left: 5px; top: 5px; width: 333.6px; height: 52px; border-radius: 26px; background: #fff;
+             transition: left 0.5s cubic-bezier(0.3, 0.9, 0.3, 1); }
+  #etapes span { position: absolute; top: 0; width: 333.6px; line-height: 62px; text-align: center; font-size: 13px;
+                 font-weight: 600; letter-spacing: 0.26em; color: rgba(255, 255, 255, 0.35); transition: color 0.3s; }
+  #etapes span.fait { color: rgba(255, 255, 255, 0.9); }
+  #etapes span.la { color: #050507; font-weight: 700; }
 </style>
 </head>
 <body>
-  <img id="fond" alt="">
-  <div id="voile"></div>
-  <div id="grain"></div>
-  <div id="cadre"><i class="coin hg"></i><i class="coin hd"></i><i class="coin bg"></i><i class="coin bd"></i></div>
+  <div id="lueur" class="fond"></div>
+  <div id="anneaux" class="fond"></div>
+  <div id="trame" class="fond"></div>
+  <div id="grain" class="fond"></div>
+  <div id="vignette" class="fond"></div>
 
-  <div id="hg" class="caps"><span id="carte">Vyx</span></div>
+  <div id="scene">
+    <div id="mono">
+      <div id="vide" class="img"></div>
+      <div id="coupe"><div class="img"></div></div>
+    </div>
 
-  <div id="astuce"><span class="caps">Astuce</span><span id="astuce-txt"></span></div>
+    <div id="logo"></div>
+    <div id="nom">VYX</div>
+    <div id="serveur" class="verre caps">Vyx</div>
+    <div id="discord" class="verre">discord.gg/Ha3yhujkFV</div>
 
-  <div id="marque">
-    <img id="logo" src="assets/logo_v.png" alt="VYX"
-         onerror="this.style.display='none';document.getElementById('logo-txt').style.display='block'">
-    <div id="logo-txt">VYX</div>
-    <div id="devise" class="caps"><i></i><span>discord.gg/vyx</span></div>
+    <div id="phase" class="caps">Connexion</div>
+    <div id="pct"><span id="pctn">0</span><i>%</i></div>
+    <div id="detail"></div>
+
+    <div id="astuce" class="verre"><b>ASTUCE</b><span id="astuce-txt"></span></div>
+
+    <div id="etapes" class="verre">
+      <div id="curseur"></div>
+      <span class="caps">Connexion</span><span class="caps">Téléchargement</span><span class="caps">Montage</span><span class="caps">Lua</span><span class="caps">Entrée</span>
+    </div>
   </div>
 
-  <div id="charge">
-    <div id="haut"><span id="phase" class="caps">Connexion</span><span id="pct">0 %</span></div>
-    <div id="jauge"><div id="plein"></div></div>
-    <div id="bas"><span id="detail">en attente du serveur…</span><span id="lieu" class="caps"></span></div>
-  </div>
-
-  <!-- Son en boucle. -->
-  <audio id="snd" loop autoplay preload="auto">
-    <source src="assets/son.mp3" type="audio/mpeg">
-  </audio>
+  <audio id="snd" preload="auto"></audio>
 
   <script>
   (function () {
@@ -99,84 +128,99 @@
       return i;
     }
 
-    // ------------------------------------------------------------------ le fond : un lieu par connexion
-    var FONDS = [
-      ['yorknew_nuit', 'Yorknew · la nuit'],
-      ['yorknew_tours', 'Yorknew · les tours'],
-      ['arene_celeste', 'L’Arène Céleste'],
-      ['montagnes_lune', 'Les montagnes'],
-      ['ile_baleine', 'L’île de la Baleine']
-    ];
-    var f = FONDS[tirage('vyx_ls_fond', FONDS.length)];
-    $('fond').src = 'assets/fonds/' + f[0] + '.jpg';
-    $('lieu').textContent = f[1];
+    // ------------------------------------------------------------------ la scène à l'échelle de l'écran
+    var scene = $('scene');
+    function echelle() {
+      var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      scene.style.transform = 'scale(' + k + ')';
+      scene.style.webkitTransform = 'scale(' + k + ')';
+    }
+    echelle();
+    window.addEventListener('resize', echelle);
 
     // ------------------------------------------------------------------ une astuce par connexion
     var ASTUCES = [
       'F4 ouvre le hub : Hatsu, cosmétique, catégorie de Nen.',
       'Échap, puis Boutique : les packs de Vyx Points.',
-      'Les tirages Légendaire, Exclusif et Divin sont annoncés à tout le serveur.',
-      'Les Hatsu Exclusifs tournent : ceux qu’on peut tirer changent au fil des rotations.',
-      'Le menu C regroupe ton personnage, ton escouade et les actions rapides.'
+      'Les tirages Légendaire, Exclusif et Divin sont annoncés à tous.',
+      'Les Hatsu Exclusifs tournent au fil des rotations.',
+      'Le menu C : ton personnage, ton escouade, les actions rapides.'
     ];
     $('astuce-txt').textContent = ASTUCES[tirage('vyx_ls_astuce', ASTUCES.length)];
 
-    // ------------------------------------------------------------------ le son (3 %, ré-essais)
-    var VOL = 0.03;
-    var a = $('snd');
-    if (a) a.volume = VOL;
+    // ------------------------------------------------------------------ le son : deux musiques qui alternent
+    // La première est tirée au hasard ; à la fin de l'une, l'autre démarre, et ainsi de suite. 3 %, ré-essais.
+    var VOL = 0.03, PISTES = ['assets/son.mp3', 'assets/son2.mp3'];
+    var a = $('snd'), piste = Math.floor(Math.random() * PISTES.length);
+    function charge() { a.src = PISTES[piste]; a.volume = VOL; }
     function go() {
-      if (!a) return;
       a.volume = VOL;
       var p = a.play();
       if (p && p.catch) p.catch(function () {});
     }
-    go();
-    if (a) { a.addEventListener('canplay', go); a.addEventListener('loadeddata', go); }
-    document.addEventListener('DOMContentLoaded', go);
+    function suivante() { piste = (piste + 1) % PISTES.length; charge(); go(); }
+    a.addEventListener('ended', suivante);
+    a.addEventListener('error', function () { setTimeout(suivante, 1500); });   // piste illisible : l'autre
+    a.addEventListener('canplay', go);
+    charge(); go();
     window.addEventListener('load', go);
     var tries = 0;
     var iv = setInterval(function () {
-      go();
-      if (++tries > 25 || (a && !a.paused && a.currentTime > 0)) clearInterval(iv);
+      if (a.paused) go();
+      if (++tries > 25 || (!a.paused && a.currentTime > 0)) clearInterval(iv);
     }, 400);
-    ['click', 'keydown', 'mousemove', 'touchstart'].forEach(function (e) { document.addEventListener(e, go); });
+    ['click', 'keydown', 'mousemove', 'touchstart'].forEach(function (e) {
+      document.addEventListener(e, function () { if (a.paused) go(); });
+    });
 
     // ------------------------------------------------------------------ l'avancement
     // GMod ne donne un compte de fichiers que pour le téléchargement direct ; le reste (Workshop, montage,
     // Lua) n'arrive que par des messages d'état. Chaque étape pose un plancher et un plafond : la jauge
     // avance d'elle-même vers le plafond (jamais figée), sans le dépasser avant l'étape suivante.
-    var elPct = $('pct'), elPhase = $('phase'), elDetail = $('detail'), elPlein = $('plein');
-    var S = { floor: 0.02, cap: 0.08, total: 0, needed: 0, creep: 0.02, shown: 0 };
+    var elPct = $('pctn'), elPhase = $('phase'), elDetail = $('detail'), elCoupe = $('coupe'), elCurseur = $('curseur');
+    var elEtapes = $('etapes').getElementsByTagName('span');
+    var S = { floor: 0.02, cap: 0.08, total: 0, needed: 0, creep: 0.02, shown: 0, etape: -1 };
     function etape(floor, cap) {
       if (floor > S.floor) S.floor = floor;
       if (cap > S.cap) S.cap = cap;
     }
     function texte(el, t) { if (el.textContent !== t) el.textContent = t; }
+    function pose(i) {          // l'étape en cours dans la capsule du bas (ne recule jamais)
+      if (i <= S.etape) return;
+      S.etape = i;
+      elCurseur.style.left = (5 + i * 333.6) + 'px';
+      for (var k = 0; k < elEtapes.length; k++) {
+        elEtapes[k].style.left = (5 + k * 333.6) + 'px';
+        elEtapes[k].className = 'caps' + (k === i ? ' la' : (k < i ? ' fait' : ''));
+      }
+    }
+    pose(0);
 
+    // motif, libellé, plancher, plafond, étape de la capsule
     var ETATS = [
-      [/retriev|parsing|server info/i, 'Connexion', 0.04, 0.12],
-      [/workshop|downloading|t[ée]l[ée]charg/i, 'Téléchargement', 0.12, 0.6],
-      [/mount|montage/i, 'Montage des addons', 0.62, 0.7],
-      [/sending client info/i, 'Envoi des infos', 0.72, 0.8],
-      [/client info sent/i, 'Infos envoyées', 0.8, 0.86],
-      [/lua files|received all/i, 'Fichiers Lua reçus', 0.86, 0.92],
-      [/starting lua|lua started/i, 'Démarrage du Lua', 0.92, 0.98]
+      [/retriev|parsing|server info/i, 'Connexion', 0.04, 0.12, 0],
+      [/workshop|downloading|t[ée]l[ée]charg/i, 'Téléchargement', 0.12, 0.6, 1],
+      [/mount|montage/i, 'Montage des addons', 0.62, 0.7, 2],
+      [/sending client info/i, 'Envoi des infos', 0.72, 0.8, 3],
+      [/client info sent/i, 'Infos envoyées', 0.8, 0.86, 3],
+      [/lua files|received all/i, 'Fichiers Lua reçus', 0.86, 0.92, 3],
+      [/starting lua|lua started/i, 'Démarrage du Lua', 0.92, 0.98, 4]
     ];
 
     window.GameDetails = function (servername, serverurl, mapname, maxplayers) {
-      var bits = ['Vyx'];
+      var bits = [];
       if (mapname) bits.push(mapname);
       if (maxplayers) bits.push(maxplayers + ' places');
-      texte($('carte'), bits.join('  ·  '));
+      texte($('serveur'), bits.length ? bits.join('   ·   ') : 'Vyx');
       etape(0.04, 0.12);
     };
     window.SetFilesTotal = function (n) { S.total = Math.max(0, +n || 0); };
     window.SetFilesNeeded = function (n) { S.needed = Math.max(0, +n || 0); };
     window.DownloadingFile = function (fi) {
       texte(elPhase, 'Téléchargement');
-      texte(elDetail, String(fi || '').replace(/^.*[\\\/]/, '') + (S.total ? '   ' + (S.total - S.needed) + ' / ' + S.total : ''));
+      texte(elDetail, String(fi || '').replace(/^.*[\\\/]/, '') + (S.total ? '   ·   ' + (S.total - S.needed) + ' / ' + S.total : ''));
       etape(0.12, 0.6);
+      pose(1);
     };
     window.SetStatusChanged = function (s) {
       s = String(s || '');
@@ -185,8 +229,9 @@
         if (e[0].test(s)) {
           texte(elPhase, e[1]);
           etape(e[2], e[3]);
+          pose(e[4]);
           var m = s.match(/(\d+)\s*\/\s*(\d+)/);
-          if (e[1] === 'Téléchargement' && m && +m[2] > 0) {
+          if (e[4] === 1 && m && +m[2] > 0) {
             var fr = Math.min(1, +m[1] / +m[2]);
             etape(0.12 + 0.48 * fr, Math.min(0.6, 0.12 + 0.48 * (fr + 1 / +m[2])));
           }
@@ -195,6 +240,8 @@
       }
       texte(elDetail, s);
     };
+
+    var MS = 900, G0 = 130 / 1024, G1 = 890 / 1024;   // le glyphe occupe y 130..890 sur 1024
 
     // ------------------------------------------------------------------ boucle
     var last = Date.now();
@@ -210,20 +257,22 @@
       var goal = Math.min(1, Math.max(target, S.creep));
       S.shown += (goal - S.shown) * Math.min(1, dt * 5);
       if (goal - S.shown < 0.0005) S.shown = goal;
-      var p = S.shown * 100;
-      elPlein.style.width = p.toFixed(2) + '%';
-      texte(elPct, Math.floor(p) + ' %');
+      // le monogramme se remplit de bas en haut, sur la hauteur du glyphe seulement
+      var h = MS * (1 - G1) + MS * (G1 - G0) * S.shown;
+      elCoupe.style.height = h.toFixed(1) + 'px';
+      texte(elPct, String(Math.floor(S.shown * 100)));
       raf(tick);
     }
     tick();
 
     // ------------------------------------------------------------------ démo hors jeu : index.html?demo
-    if (/[?&]demo/.test(location.search)) {
-      var t0 = Date.now(), total = 180;
-      GameDetails('VYX', '', 'rp_gx', 16);
+    var dm = location.search.match(/[?&]demo(?:=(\d+))?/);
+    if (dm) {
+      var d0 = Date.now() - (+dm[1] || 0) * 1000, total = 180;
+      GameDetails('VYX', '', 'vyx_odaiba_v2', 64);
       SetStatusChanged('Retrieving server info...');
       var demo = setInterval(function () {
-        var s = (Date.now() - t0) / 1000;
+        var s = (Date.now() - d0) / 1000;
         if (s > 1.5 && s < 9) {
           SetFilesTotal(total);
           var left = Math.max(0, Math.round(total * (1 - (s - 1.5) / 7.5)));

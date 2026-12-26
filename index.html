@@ -150,7 +150,7 @@
 
     // ------------------------------------------------------------------ le son : deux musiques qui alternent
     // La première est tirée au hasard ; à la fin de l'une, l'autre démarre, et ainsi de suite. 3 %, ré-essais.
-    var VOL = 0.03, PISTES = ['assets/son.mp3', 'assets/son2.mp3'];
+    var VOL = 0.03, PISTES = ['assets/son.mp3', 'assets/son2.mp3', 'assets/son3.mp3'];
     var a = $('snd'), piste = Math.floor(Math.random() * PISTES.length);
     function charge() { a.src = PISTES[piste]; a.volume = VOL; }
     function go() {

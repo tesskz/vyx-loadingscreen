@@ -156,7 +156,7 @@
     $('astuce-txt').textContent = ASTUCES[tirage('kyzen_ls_astuce', ASTUCES.length)];
 
     // ------------------------------------------------------------------ le son : une musique, en boucle, 3 %
-    var VOL = 0.03, PISTES = ['assets/kyzen.mp3'];
+    var VOL = 0.03, PISTES = ['assets/kyzen_theme.mp3'];
     var a = $('snd'), piste = Math.floor(Math.random() * PISTES.length);
     function charge() { a.src = PISTES[piste]; a.volume = VOL; }
     function go() {

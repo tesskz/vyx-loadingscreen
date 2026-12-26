@@ -22,6 +22,12 @@
              radial-gradient(ellipse 90vh 60vh at 8% 104%, rgba(190, 28, 40, 0.16), rgba(190, 28, 40, 0) 100%),
              linear-gradient(115deg, #0d0a0b 0%, #060506 45%, #0a0708 100%);
            animation: souffle 9s ease-in-out infinite alternate; }
+  /* (26 déc., Kai : « pour le fond met un fond demon slayer en hd ») la photo : Yoriichi devant le torii, puis un voile
+     sombre à gauche pour que le texte reste lisible. Les anneaux, le damier et le grain ne sont plus affichés. */
+  #photo { background: #050507 url("assets/kyzen_fond.jpg") 50% 50% / cover no-repeat; }
+  #voile { background: linear-gradient(90deg, rgba(5, 5, 7, 0.88) 0%, rgba(5, 5, 7, 0.62) 26%, rgba(5, 5, 7, 0) 58%),
+                       linear-gradient(0deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0) 22%); }
+  #lueur, #anneaux, #trame, #grain, #mono { display: none; }
   @keyframes souffle { from { opacity: 0.72; } to { opacity: 1; } }
   #anneaux { background: repeating-radial-gradient(circle at 70.3% 48%, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0) calc(9vh - 1px), rgba(255, 255, 255, 0.05) calc(9vh - 1px), rgba(255, 255, 255, 0.05) 9vh);
              -webkit-mask-image: radial-gradient(circle at 70.3% 48%, #000 22vh, rgba(0, 0, 0, 0.35) 62vh, transparent 100vh);
@@ -47,7 +53,7 @@
   #mono { left: 990px; top: 160px; width: 720px; height: 720px; }
   #mono .img { position: absolute; left: 0; width: 720px; height: 720px; background: url("assets/kyzen_k.png") 0 0 / 720px 720px no-repeat; }
   /* l'ensō : un cercle au pinceau qui se trace avec l'avancement */
-  #enso { left: 900px; top: 70px; width: 900px; height: 900px; }
+  #enso { left: 798px; top: 60px; width: 900px; height: 900px; }
   #enso circle { fill: none; stroke-linecap: round; }
   #vide { top: 0; opacity: 0.1; }
   #coupe { position: absolute; left: 0; bottom: 0; width: 720px; height: 0; overflow: hidden; }
@@ -87,6 +93,8 @@
 </style>
 </head>
 <body>
+  <div id="photo" class="fond"></div>
+  <div id="voile" class="fond"></div>
   <div id="lueur" class="fond"></div>
   <div id="anneaux" class="fond"></div>
   <div id="trame" class="fond"></div>

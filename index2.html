@@ -6,14 +6,12 @@
 <style>
   /* KYZEN — écran de chargement. Le K EST la jauge (il se remplit de bas en haut), un ensō rouge se trace autour de
      lui avec l'avancement, le pourcentage en grand à gauche, les étapes dans une capsule en verre en bas.
-     Noir, blanc et rouge ; Bebas Neue + Montserrat. Ancienne page : index2_ancien.html. Aperçu : index2.html?demo */
-  @font-face { font-family: "Bebas Neue"; src: url("assets/fonts/BebasNeue-Regular.ttf"); }
-  @font-face { font-family: "Montserrat"; font-weight: 500; src: url("assets/fonts/Montserrat-Medium.ttf"); }
-  @font-face { font-family: "Montserrat"; font-weight: 600; src: url("assets/fonts/Montserrat-SemiBold.ttf"); }
-  @font-face { font-family: "Montserrat"; font-weight: 700; src: url("assets/fonts/Montserrat-Bold.ttf"); }
+     Noir, blanc et rouge ; Zen Antique (titres, chiffres) + Bree Serif (texte), comme en jeu. Ancienne page : index2_ancien.html. Aperçu : index2.html?demo */
+  @font-face { font-family: "Zen Antique"; src: url("assets/fonts/ZenAntique-latin.ttf"); }
+  @font-face { font-family: "Bree Serif"; src: url("assets/fonts/BreeSerif-Regular.ttf"); }
 
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #050507; }
-  body { color: #fff; font-family: "Montserrat", sans-serif; font-weight: 500; }
+  body { color: #fff; font-family: "Bree Serif", serif; font-weight: 400; }
 
   /* le fond : une lumière derrière le monogramme, des anneaux, une trame de points, un grain, un vignettage */
   .fond { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -47,7 +45,7 @@
   #scene > * { position: absolute; }
 
   .verre { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); box-sizing: border-box; }
-  .caps { text-transform: uppercase; font-weight: 600; }
+  .caps { text-transform: uppercase; }
 
   /* le monogramme-jauge */
   #mono { left: 990px; top: 160px; width: 720px; height: 720px; }
@@ -61,15 +59,15 @@
 
   /* en haut */
   #logo { left: 108px; top: 44px; width: 72px; height: 72px; background: url("assets/kyzen_k.png") 0 0 / 72px 72px no-repeat; }
-  #nom { left: 174px; top: 58px; font: 40px/44px "Bebas Neue", sans-serif; letter-spacing: 0.06em; }
-  #serveur { left: 276px; top: 58px; height: 44px; border-radius: 22px; padding: 0 22px; line-height: 42px;
+  #nom { left: 174px; top: 58px; font: 38px/44px "Zen Antique", serif; letter-spacing: 0.06em; }
+  #serveur { left: 318px; top: 58px; height: 44px; border-radius: 22px; padding: 0 22px; line-height: 42px;
              font-size: 12px; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.85); white-space: nowrap; }
   #discord { right: 120px; top: 58px; height: 44px; border-radius: 22px; padding: 0 24px; line-height: 42px;
-             font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.85); }
+             font-size: 14px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.85); }
 
   /* à gauche : le pourcentage */
   #phase { left: 124px; top: 318px; font-size: 15px; letter-spacing: 0.32em; color: rgba(255, 255, 255, 0.9); }
-  #pct { left: 112px; top: 352px; font: 420px/380px "Bebas Neue", sans-serif; letter-spacing: -0.01em;
+  #pct { left: 112px; top: 352px; font: 390px/380px "Zen Antique", serif; letter-spacing: -0.01em;
          font-variant-numeric: tabular-nums; white-space: nowrap; }
   #pct i { font-style: normal; font-size: 110px; line-height: 110px; vertical-align: top; position: relative; top: 30px;
            margin-left: 14px; color: #c41e2c; }
@@ -78,7 +76,7 @@
 
   /* l'astuce */
   #astuce { left: 120px; top: 836px; width: 560px; height: 84px; border-radius: 26px; padding: 17px 28px 0; }
-  #astuce b { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.32em; color: rgba(255, 255, 255, 0.45); }
+  #astuce b { display: block; font-size: 11px; letter-spacing: 0.32em; color: rgba(255, 255, 255, 0.45); }
   #astuce span { display: block; margin-top: 9px; font-size: 16px; color: rgba(255, 255, 255, 0.9); white-space: nowrap;
                  overflow: hidden; text-overflow: ellipsis; }
 
@@ -87,9 +85,9 @@
   #curseur { position: absolute; left: 5px; top: 5px; width: 333.6px; height: 52px; border-radius: 26px; background: #fff;
              transition: left 0.5s cubic-bezier(0.3, 0.9, 0.3, 1); }
   #etapes span { position: absolute; top: 0; width: 333.6px; line-height: 62px; text-align: center; font-size: 13px;
-                 font-weight: 600; letter-spacing: 0.26em; color: rgba(255, 255, 255, 0.35); transition: color 0.3s; }
+                 letter-spacing: 0.26em; color: rgba(255, 255, 255, 0.35); transition: color 0.3s; }
   #etapes span.fait { color: rgba(255, 255, 255, 0.9); }
-  #etapes span.la { color: #050507; font-weight: 700; }
+  #etapes span.la { color: #050507; }
 </style>
 </head>
 <body>
